@@ -1,7 +1,20 @@
-import React from 'react';
+"use client"
+
+import React, { useState, useEffect } from 'react';
 import { Eye, Layers, Box } from 'lucide-react';
 
 export const PerceptionSidebar = () => {
+  const [points, setPoints] = useState<{ opacity: number; translateY: number }[]>([]);
+
+  useEffect(() => {
+    // Generate random point data only on the client to avoid hydration mismatch
+    const generatedPoints = Array.from({ length: 96 }).map(() => ({
+      opacity: Math.random(),
+      translateY: Math.random() * 20,
+    }));
+    setPoints(generatedPoints);
+  }, []);
+
   return (
     <div className="w-80 h-full hud-panel border-r border-white/5 flex flex-col">
       <div className="p-4 border-b border-white/5">
@@ -49,13 +62,13 @@ export const PerceptionSidebar = () => {
              {/* Simulated point cloud */}
              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
                 <div className="grid grid-cols-12 grid-rows-8 gap-1 w-full h-full p-2 opacity-30">
-                  {Array.from({ length: 96 }).map((_, i) => (
+                  {points.map((point, i) => (
                     <div 
                       key={i} 
                       className="w-1 h-1 rounded-full bg-secondary"
                       style={{ 
-                        opacity: Math.random(),
-                        transform: `translateY(${Math.random() * 20}px)`
+                        opacity: point.opacity,
+                        transform: `translateY(${point.translateY}px)`
                       }}
                     ></div>
                   ))}
