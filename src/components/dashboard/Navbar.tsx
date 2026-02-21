@@ -12,7 +12,8 @@ import {
   BarChart3,
   ChevronDown,
   Activity,
-  Zap
+  Zap,
+  Network
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -70,6 +71,14 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3 px-3 py-1.5 bg-secondary/5 border border-secondary/20 rounded-sm">
+            <Network className="w-3.5 h-3.5 text-secondary" />
+            <div className="flex flex-col">
+              <span className="text-[8px] font-bold text-muted-foreground uppercase leading-none">SAT_LINK</span>
+              <span className="text-[10px] font-mono text-secondary leading-tight">142.4 Mbps</span>
+            </div>
+          </div>
+
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-9 bg-white/5 border-white/10 text-[10px] font-bold tracking-widest uppercase hover:bg-secondary/10 hover:border-secondary/50 gap-2">
@@ -83,7 +92,7 @@ export const Navbar = () => {
               <DropdownMenuSeparator className="bg-white/5" />
               <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Pause Fleet Operations</DropdownMenuItem>
               <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Execute Master Re-route</DropdownMenuItem>
-              <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Emergency Halt All</DropdownMenuItem>
+              <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer text-destructive">Emergency Halt All</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
 
@@ -98,11 +107,11 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5 relative" type="button">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5 relative">
               <Bell className="w-4 h-4" />
               <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-primary rounded-full ring-2 ring-background"></span>
             </Button>
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5" type="button">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5">
               <Settings className="w-4 h-4" />
             </Button>
             <Avatar className="w-8 h-8 border border-white/10 cursor-pointer hover:border-secondary/50 transition-all">
@@ -117,12 +126,16 @@ export const Navbar = () => {
 };
 
 const NavButton = ({ icon, label, active = false }: { icon: React.ReactNode, label: string, active?: boolean }) => (
-  <button className={`
-    flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all
-    ${active 
-      ? 'text-secondary border-b-2 border-secondary bg-secondary/10' 
-      : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}
-  `} type="button">
+  <button 
+    suppressHydrationWarning
+    className={`
+      flex items-center gap-2 px-4 py-2 text-[11px] font-bold uppercase tracking-wider transition-all
+      ${active 
+        ? 'text-secondary border-b-2 border-secondary bg-secondary/10' 
+        : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}
+    `} 
+    type="button"
+  >
     {icon}
     {label}
   </button>

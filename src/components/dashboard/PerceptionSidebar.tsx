@@ -1,14 +1,14 @@
 "use client"
 
 import React, { useState, useEffect } from 'react';
-import { Eye, Layers, Box, RefreshCw, Radio } from 'lucide-react';
+import { Eye, Layers, Box, RefreshCw, Radio, Zap } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export const PerceptionSidebar = () => {
   const [points, setPoints] = useState<{ opacity: number; translateY: number }[]>([]);
   const [isScanning, setIsScanning] = useState(false);
 
   useEffect(() => {
-    // Generate random point data only on the client to avoid hydration mismatch
     const generatedPoints = Array.from({ length: 96 }).map(() => ({
       opacity: Math.random(),
       translateY: Math.random() * 20,
@@ -31,8 +31,7 @@ export const PerceptionSidebar = () => {
         <Radio className="w-3 h-3 text-secondary animate-pulse" />
       </div>
       
-      <div className="flex-1 p-4 space-y-6">
-        {/* Semantic Segmentation */}
+      <div className="flex-1 p-4 space-y-6 overflow-y-auto">
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
@@ -48,18 +47,16 @@ export const PerceptionSidebar = () => {
               className="w-full h-full object-cover opacity-60 grayscale"
               data-ai-hint="mining yard"
             />
-            {/* AI Mask Overlay */}
             <div className="absolute inset-0 bg-secondary/10 pointer-events-none">
               <div className="absolute top-1/4 left-1/4 w-1/2 h-1/2 border-2 border-secondary/50 rounded-full animate-pulse-cyan"></div>
               {isScanning && (
                 <div className="absolute top-0 left-0 w-full h-[2px] bg-secondary/50 shadow-[0_0_15px_var(--secondary)] animate-[scanline_2s_ease-in-out_infinite]"></div>
               )}
-              <div className="absolute top-4 left-4 p-1 bg-secondary text-background text-[8px] font-bold rounded-sm">OBJECT: DIRT_PILE_01</div>
+              <div className="absolute top-4 left-4 p-1 bg-secondary text-background text-[8px] font-bold rounded-sm uppercase">OBJECT: DIRT_PILE_01</div>
             </div>
           </div>
         </div>
 
-        {/* LiDAR Point Cloud */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
@@ -87,17 +84,32 @@ export const PerceptionSidebar = () => {
           </div>
         </div>
 
-        {/* Dynamic Recalculation Trigger */}
+        <div className="space-y-3">
+          <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-1">
+            <Zap className="w-3 h-3" />
+            Telemetry Stream
+          </span>
+          <div className="p-3 bg-white/5 border border-white/5 rounded-sm space-y-2">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="flex justify-between items-center text-[9px] font-mono">
+                <span className="text-muted-foreground uppercase">NODE_{i}</span>
+                <span className="text-secondary">ACTIVE</span>
+                <span className="text-primary">0.0{i}s LAG</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div className="pt-4 border-t border-white/5 space-y-4">
-           <button 
+           <Button 
              onClick={handleRecalc}
              disabled={isScanning}
-             className="w-full py-2.5 px-4 bg-primary/20 hover:bg-primary/30 border border-primary/50 text-primary text-[10px] font-bold uppercase tracking-widest transition-all hud-glow-orange flex items-center justify-center gap-2 rounded-sm disabled:opacity-50 disabled:cursor-wait"
-             type="button"
+             variant="outline"
+             className="w-full h-11 bg-primary/20 hover:bg-primary/30 border-primary/50 text-primary text-[10px] font-bold uppercase tracking-widest transition-all hud-glow-orange flex items-center justify-center gap-2 rounded-sm disabled:opacity-50 disabled:cursor-wait"
            >
              <RefreshCw className={`w-3 h-3 ${isScanning ? 'animate-spin' : ''}`} />
              {isScanning ? 'Analyzing...' : 'Trigger Dynamic Re-Calc'}
-           </button>
+           </Button>
            
            <div className="space-y-1">
              <div className="flex justify-between text-[9px] uppercase font-bold text-muted-foreground">
