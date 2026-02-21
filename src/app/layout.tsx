@@ -2,8 +2,8 @@ import type {Metadata} from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'YardControl HUD - APDDP Fleet Control',
-  description: 'Yard Analytics Command Center for mining operations',
+  title: 'AHS Live Digital Twin | Autonomous Haulage System',
+  description: 'High-fidelity autonomous mining fleet control and geospatial analytics',
 };
 
 export default function RootLayout({
