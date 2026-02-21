@@ -1,22 +1,42 @@
 "use client"
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Search, 
   Settings, 
   Bell, 
-  User, 
   Cpu, 
   Globe, 
   Truck as TruckIcon, 
   LayoutDashboard,
-  BarChart3
+  BarChart3,
+  ChevronDown,
+  Activity,
+  Zap
 } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export const Navbar = () => {
+  const [time, setTime] = useState('00:00:00');
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      const now = new Date();
+      setTime(now.toLocaleTimeString('en-GB', { hour12: false }));
+    }, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <nav className="h-16 border-b border-white/5 bg-black/60 backdrop-blur-xl flex items-center justify-between px-6 z-50">
       <div className="flex items-center gap-8">
@@ -50,21 +70,39 @@ export const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="flex flex-col items-end">
-            <div className="flex items-center gap-2">
-              <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
-              <span className="text-[10px] font-bold text-green-400">SYSTEM_NOMINAL</span>
-            </div>
-            <span className="text-[9px] font-mono text-muted-foreground">T+04:24:55</span>
-          </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="sm" className="h-9 bg-white/5 border-white/10 text-[10px] font-bold tracking-widest uppercase hover:bg-secondary/10 hover:border-secondary/50 gap-2">
+                <Activity className="w-3 h-3 text-secondary" />
+                Fleet Control
+                <ChevronDown className="w-3 h-3" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56 bg-card/95 backdrop-blur-xl border-white/10">
+              <DropdownMenuLabel className="text-[10px] uppercase text-muted-foreground tracking-widest">Global Commands</DropdownMenuLabel>
+              <DropdownMenuSeparator className="bg-white/5" />
+              <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Pause Fleet Operations</DropdownMenuItem>
+              <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Execute Master Re-route</DropdownMenuItem>
+              <DropdownMenuItem className="text-xs uppercase font-bold hover:bg-secondary/20 cursor-pointer">Emergency Halt All</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
 
           <div className="h-8 w-[1px] bg-white/10"></div>
 
+          <div className="flex flex-col items-end">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse"></div>
+              <span className="text-[10px] font-bold text-green-400">SYNC_OK</span>
+            </div>
+            <span className="text-[9px] font-mono text-muted-foreground">{time}</span>
+          </div>
+
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5 relative" type="button">
               <Bell className="w-4 h-4" />
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 bg-primary rounded-full ring-2 ring-background"></span>
             </Button>
-            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5">
+            <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-secondary hover:bg-white/5" type="button">
               <Settings className="w-4 h-4" />
             </Button>
             <Avatar className="w-8 h-8 border border-white/10 cursor-pointer hover:border-secondary/50 transition-all">
@@ -84,7 +122,7 @@ const NavButton = ({ icon, label, active = false }: { icon: React.ReactNode, lab
     ${active 
       ? 'text-secondary border-b-2 border-secondary bg-secondary/10' 
       : 'text-muted-foreground hover:text-foreground hover:bg-white/5'}
-  `}>
+  `} type="button">
     {icon}
     {label}
   </button>
